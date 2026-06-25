@@ -1,0 +1,11 @@
+#!/bin/bash
+set -e
+
+rm -f tmp/pids/server.pid
+
+bundle check || bundle install
+
+bin/rails db:prepare
+RAILS_ENV=test bin/rails db:test:prepare
+
+exec "$@"
